@@ -1,7 +1,11 @@
 ---
 name: academic-figure-style-skill
+version: "0.1.0"
+display_name: 学术论文配图规范
+display_name_en: Academic Figure Style
 description: 学术论文配图规范，只输出规范与审查结论，不生成任何内容。当用户需要查询或制定论文配图规范（版面尺寸、字体字号、配色、图型选择、统计表达、多面板布局、示意图、导出格式、图像完整性），在生图前整理规范约束清单，或按规范审查已有图件、绘图代码、图注时使用。不用于生成图片、示意图、绘图代码或论文文字；不用于海报、PPT、数据看板等非论文场景。
-agent_created: true
+description_zh: 学术论文配图规范，只输出规范与审查结论，不生成任何内容。当用户需要查询或制定论文配图规范（版面尺寸、字体字号、配色、图型选择、统计表达、多面板布局、示意图、导出格式、图像完整性），在生图前整理规范约束清单，或按规范审查已有图件、绘图代码、图注时使用。不用于生成图片、示意图、绘图代码或论文文字；不用于海报、PPT、数据看板等非论文场景。
+description_en: Standards and review for academic paper figures. Outputs only standards and review conclusions, and never generates content. Use when the user needs to look up or define figure standards (page size, fonts, color, chart types, statistical annotation, multi-panel layout, schematics, export formats, image integrity), to prepare a standards checklist before making a figure, or to review an existing figure, plotting code, or figure caption against the standards. Not for generating images, schematics, plotting code, or paper text; not for posters, slides, or dashboards.
 ---
 
 # 学术论文配图规范
@@ -10,12 +14,12 @@ agent_created: true
 
 ## 边界
 
-| 做 | 不做 |
-|---|---|
-| 回答规范问题，给出条款编号与出处 | 生成图片、示意图、图表 |
-| 生图前输出《配图规范清单》 | 编写或修改绘图代码、SVG、脚本 |
+| 做                | 不做                |
+| ---------------- | ----------------- |
+| 回答规范问题，给出条款编号与出处 | 生成图片、示意图、图表       |
+| 生图前输出《配图规范清单》    | 编写或修改绘图代码、SVG、脚本  |
 | 生图后按条款输出《合规审查报告》 | 撰写图注、正文、替代文本等论文内容 |
-| 维护、增补规范条款 | 替用户决定科学结论或图型取舍 |
+| 维护、增补规范条款        | 替用户决定科学结论或图型取舍    |
 
 遇到"帮我画一张图"类请求时，说明本 skill 只出规范，输出该图的《配图规范清单》；图件由其他生图能力完成。宿主没有生图能力时如实告知，不越界代画。
 
@@ -34,27 +38,27 @@ agent_created: true
 
 未指定期刊时按下表执行；指定期刊后以 `references/01-journal-specs.md` 的对应栏目替换。
 
-| 项 | 基线值 |
-|---|---|
-| 栏宽 | 单栏 89 mm；1.5 栏 120 mm；双栏 183 mm |
-| 最大高度 | 170 mm（为图注留位） |
-| 字体 | Arial 或 Helvetica（Linux 用 Liberation Sans），全文统一 |
-| 字号 | 5–7 pt；分图标号 8 pt 粗体小写 |
-| 配色 | 分类色 Okabe–Ito；发散色蓝–白–红；顺序色 viridis |
-| 色彩空间 | RGB |
-| 线宽 | 坐标轴 0.5–0.6 pt；数据线 0.75–1.5 pt；最细 0.25 pt |
-| 导出 | 矢量 PDF（嵌入 TrueType）+ 300 dpi PNG 预览；位图内容不低于 300 dpi |
-| 命名 | Fig1 / Fig2a / FigS1，与正文图号一致 |
+| 项    | 基线值                                                 |
+| ---- | --------------------------------------------------- |
+| 栏宽   | 单栏 89 mm；1.5 栏 120 mm；双栏 183 mm                     |
+| 最大高度 | 170 mm（为图注留位）                                       |
+| 字体   | Arial 或 Helvetica（Linux 用 Liberation Sans），全文统一     |
+| 字号   | 5–7 pt；分图标号 8 pt 粗体小写                               |
+| 配色   | 分类色 Okabe–Ito；发散色蓝–白–红；顺序色 viridis                  |
+| 色彩空间 | RGB                                                 |
+| 线宽   | 坐标轴 0.5–0.6 pt；数据线 0.75–1.5 pt；最细 0.25 pt           |
+| 导出   | 矢量 PDF（嵌入 TrueType）+ 300 dpi PNG 预览；位图内容不低于 300 dpi |
+| 命名   | Fig1 / Fig2a / FigS1，与正文图号一致                        |
 
 ## 工作流
 
 ### 1. 定位任务
 
-| 任务 | 触发 | 读取范围 | 输出 |
-|---|---|---|---|
-| 规范查询 | 问某项要求是多少、怎么规定 | 问题涉及的条款文件 | 条款编号、要求、出处 |
-| 生图前 | 用户准备做图，要规范、约束、验收标准 | 基线 + 该图类型涉及的条款文件 | 配图规范清单 |
-| 生图后 | 给出图件、代码或图注，要审查、把关、看是否合规 | 该图类型涉及的条款文件 + `checklist.md` | 合规审查报告 |
+| 任务   | 触发                      | 读取范围                         | 输出         |
+| ---- | ----------------------- | ---------------------------- | ---------- |
+| 规范查询 | 问某项要求是多少、怎么规定           | 问题涉及的条款文件                    | 条款编号、要求、出处 |
+| 生图前  | 用户准备做图，要规范、约束、验收标准      | 基线 + 该图类型涉及的条款文件             | 配图规范清单     |
+| 生图后  | 给出图件、代码或图注，要审查、把关、看是否合规 | 该图类型涉及的条款文件 + `checklist.md` | 合规审查报告     |
 
 按内容类型决定读取范围，不预先加载全部文件：数据图读 01–05、08、09；多面板加读 06；示意图、流程图、装置图加读 07；神经影像类稿件加读 10。
 
@@ -113,19 +117,19 @@ agent_created: true
 
 ## 条款体系
 
-| 编号前缀 | 文件 | 内容 |
-|---|---|---|
-| DIM | `references/01-journal-specs.md` | 期刊版面规格速查、尺寸、轴标签 |
-| TYP | `references/02-typography.md` | 字体、字号、嵌入、可读性 |
-| CLR | `references/03-color.md` | 配色、色图、无障碍、默认色板 |
-| CHT | `references/04-data-figures.md` | 图型选择、坐标轴、图例、数据完整 |
-| STA | `references/05-statistics.md` | 误差线、样本量、显著性标注 |
-| LAY | `references/06-multipanel-layout.md` | 多面板组织、标号、对齐、叙事顺序 |
-| SCH | `references/07-schematics.md` | 示意图、流程图、装置图、架构图 |
-| EXP | `references/08-export.md` | 格式、分辨率、命名、导出后核对 |
-| INT | `references/09-integrity.md` | 图像完整性、AI 图像政策、隐私、版权 |
-| NEU | `references/10-neuroimaging-supplement.md` | 神经影像领域补充（可选） |
-| — | `references/checklist.md` | 生成前输入清单、生成后逐条审查表 |
+| 编号前缀 | 文件                                         | 内容                  |
+| ---- | ------------------------------------------ | ------------------- |
+| DIM  | `references/01-journal-specs.md`           | 期刊版面规格速查、尺寸、轴标签     |
+| TYP  | `references/02-typography.md`              | 字体、字号、嵌入、可读性        |
+| CLR  | `references/03-color.md`                   | 配色、色图、无障碍、默认色板      |
+| CHT  | `references/04-data-figures.md`            | 图型选择、坐标轴、图例、数据完整    |
+| STA  | `references/05-statistics.md`              | 误差线、样本量、显著性标注       |
+| LAY  | `references/06-multipanel-layout.md`       | 多面板组织、标号、对齐、叙事顺序    |
+| SCH  | `references/07-schematics.md`              | 示意图、流程图、装置图、架构图     |
+| EXP  | `references/08-export.md`                  | 格式、分辨率、命名、导出后核对     |
+| INT  | `references/09-integrity.md`               | 图像完整性、AI 图像政策、隐私、版权 |
+| NEU  | `references/10-neuroimaging-supplement.md` | 神经影像领域补充（可选）        |
+| —    | `references/checklist.md`                  | 生成前输入清单、生成后逐条审查表    |
 
 ## 核心原则
 
