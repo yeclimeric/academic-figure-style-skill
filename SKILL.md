@@ -3,9 +3,9 @@ name: academic-figure-style-skill
 version: "0.1.0"
 display_name: 学术论文配图规范
 display_name_en: Academic Figure Style
-description: 学术论文配图规范，只输出规范与审查结论，不生成任何内容。当用户需要查询或制定论文配图规范（版面尺寸、字体字号、配色、图型选择、统计表达、多面板布局、示意图、导出格式、图像完整性），在生图前整理规范约束清单，或按规范审查已有图件、绘图代码、图注时使用。不用于生成图片、示意图、绘图代码或论文文字；不用于海报、PPT、数据看板等非论文场景。
-description_zh: 学术论文配图规范，只输出规范与审查结论，不生成任何内容。当用户需要查询或制定论文配图规范（版面尺寸、字体字号、配色、图型选择、统计表达、多面板布局、示意图、导出格式、图像完整性），在生图前整理规范约束清单，或按规范审查已有图件、绘图代码、图注时使用。不用于生成图片、示意图、绘图代码或论文文字；不用于海报、PPT、数据看板等非论文场景。
-description_en: Standards and review for academic paper figures. Outputs only standards and review conclusions, and never generates content. Use when the user needs to look up or define figure standards (page size, fonts, color, chart types, statistical annotation, multi-panel layout, schematics, export formats, image integrity), to prepare a standards checklist before making a figure, or to review an existing figure, plotting code, or figure caption against the standards. Not for generating images, schematics, plotting code, or paper text; not for posters, slides, or dashboards.
+description: 把论文配图做到期刊发表标准。内置 Nature、Elsevier、IEEE 的版面与导出要求，覆盖尺寸、字体字号、配色与无障碍、图型选择、统计标注、多面板布局、示意图、导出格式和图像完整性，共 110 条带编号的可执行条款。需要查配图要求、生图前要规范清单、生图后要审查意见时使用；适用于期刊论文和学位论文的科研配图。只提供规范与审查结论，不生成图片、绘图代码或论文文字；不用于海报、PPT、数据看板等非论文场景。
+description_zh: 把论文配图做到期刊发表标准。内置 Nature、Elsevier、IEEE 的版面与导出要求，覆盖尺寸、字体字号、配色与无障碍、图型选择、统计标注、多面板布局、示意图、导出格式和图像完整性，共 110 条带编号的可执行条款。需要查配图要求、生图前要规范清单、生图后要审查意见时使用；适用于期刊论文和学位论文的科研配图。只提供规范与审查结论，不生成图片、绘图代码或论文文字；不用于海报、PPT、数据看板等非论文场景。
+description_en: Bring your paper figures up to journal publication standards. This skill bundles the layout and export requirements of Nature, Elsevier and IEEE across size, fonts, color and accessibility, chart choice, statistical annotation, multi-panel layout, schematics, export formats and image integrity, in 110 numbered, actionable clauses. Use it to look up figure requirements, to get a standards checklist before making a figure, or to get a clause-by-clause review after one is made. It covers research figures for journal articles and theses. It provides standards and review conclusions only, and never generates images, plotting code or paper text; it is not for posters, slides or dashboards.
 ---
 
 # 学术论文配图规范
